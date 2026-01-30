@@ -1,4 +1,4 @@
-#include "gpio_iface.hpp"
+#include "gpio_interface.hpp"
 #include <iostream>
 
 class MockGpio final : public IGpio
