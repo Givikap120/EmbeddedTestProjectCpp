@@ -3,6 +3,10 @@
 #include <cstdio>
 #include <cstring>
 
+#include "gpio/gpio_stm32.hpp"
+#include "uart/uart_stm32.hpp"
+#include "heartbeat.hpp"
+
 UART_HandleTypeDef huart2;
 
 void SystemClock_Config();
@@ -16,18 +20,14 @@ int main()
     MX_GPIO_Init();
     MX_USART2_UART_Init();
 
-    int n = 0;
+	Stm32Gpio led(GPIOA, GPIO_PIN_5);
+	Stm32Uart uart(&huart2);
+
+    Heartbeat hb(led, uart);
 
     while (true)
     {
-		char buffer[64];
-		int len = snprintf(buffer, sizeof(buffer), "Hello World %d\r\n", n++);
-
-		HAL_UART_Transmit(&huart2,
-			reinterpret_cast<uint8_t*>(buffer),
-			len,
-			HAL_MAX_DELAY);
-
+        hb.tick();
         HAL_Delay(500);
     }
 }
