@@ -1,6 +1,9 @@
+emulation CreateServerSocketTerminal 3456 "uart_terminal" false
+
 mach clear
 mach create
 machine LoadPlatformDescription @platforms/boards/stm32f4_discovery.repl
 sysbus LoadELF "D:/Visual Studio/source/repos/EmbeddedTestProjectCpp/build/core/embedded_node.elf"
+connector Connect sysbus.usart2 uart_terminal
 start
-showAnalyzer sysbus.usart2 
+showAnalyzer sysbus.usart2
