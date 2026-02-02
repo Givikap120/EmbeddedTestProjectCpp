@@ -21,14 +21,20 @@ public:
 
 		m_led.write(next);
 
-		const char* msg = (next == GpioLevel::High)
-			? "LED ON\r\n"
-			: "LED OFF\r\n";
+		char buffer[32];
+		snprintf(buffer, sizeof(buffer),
+			"Iteration #%d: LED %s\r\n",
+			m_counter + 1,
+			(next == GpioLevel::High) ? "ON" : "OFF");
 
-		m_uart.write(reinterpret_cast<const uint8_t*>(msg), strlen(msg));
+		m_uart.write(reinterpret_cast<const uint8_t*>(buffer), strlen(buffer));
+
+		++m_counter;
 	}
 
 private:
+	uint32_t m_counter = 0;
+
 	IGpio& m_led;
 	IUart& m_uart;
 };
