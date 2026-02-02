@@ -1,3 +1,5 @@
+#pragma once
+
 #include "gpio_interface.hpp"
 
 #include <stm32f4xx_hal.h>

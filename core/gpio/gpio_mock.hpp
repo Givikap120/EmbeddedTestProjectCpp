@@ -1,3 +1,5 @@
+#pragma once
+
 #include "gpio_interface.hpp"
 #include <iostream>
 
