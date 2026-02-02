@@ -1,0 +1,6 @@
+mach clear
+mach create
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery.repl
+sysbus LoadELF "D:/Visual Studio/source/repos/EmbeddedTestProjectCpp/build/core/embedded_node.elf"
+start
+showAnalyzer sysbus.usart2 
